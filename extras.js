@@ -18,7 +18,7 @@ q.oninput=filter;bar.onclick=e=>{if(e.target.dataset.cat){cat=e.target.dataset.c
 // أحسن النتائج
 function refresh(){
  const s=+document.getElementById("score").textContent||0;if(s>(+get("best_snake")||0))set("best_snake",s);
- const r=document.getElementById("result").textContent.match(/Won in (\d+)/);if(r&&(!get("best_guess")||+r[1]<+get("best_guess")))set("best_guess",r[1]);
+ const r=document.getElementById("result").textContent.match(/(?:Won in|ربحت بعد) (\d+)/);if(r&&(!get("best_guess")||+r[1]<+get("best_guess")))set("best_guess",r[1]);
  let wins=0;try{wins=JSON.parse(get("gw_racing_save")||"{}").wins||0}catch(e){}
  const val={openRacing:wins,"2048":get("bestScore"),openGame:get("best_guess"),openSnake:get("best_snake"),xo:get("best_xo"),memory:get("best_memory"),breakout:get("best_breakout")};
  const label={openRacing:"Level won",openGame:"Fewest tries",memory:"Fewest moves",xo:"Wins"};

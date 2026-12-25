@@ -419,6 +419,7 @@ footer{text-align:center;padding:30px 10px;color:#9ca3af;border-top:1px solid #f
 #extBox{scroll-margin-top:110px;display:none;text-align:center;padding:20px}#extBox iframe{display:block;width:min(560px,100%);height:760px;border:0;margin:12px auto;background:#faf8ef}
 .games{flex-wrap:wrap;justify-content:center}
 .filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px}.filters input{padding:10px 14px;border-radius:10px;border:1px solid #ffffff30;background:#1a1a26;color:#fff}.filters button.on{outline:3px solid #fff}.best{display:block;margin-top:10px;color:#facc15;min-height:16px}@media(max-width:600px){.navbar{flex-wrap:wrap;gap:8px}}
+#gamesTitle{scroll-margin-top:110px}
 </style>
 </head>
 
@@ -430,7 +431,7 @@ footer{text-align:center;padding:30px 10px;color:#9ca3af;border-top:1px solid #f
 
     <div class="nav-links">
         <a href="#">Home</a>
-        <a href="#games">Games</a>
+        <a href="#gamesTitle">Games</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
     </div>
@@ -443,7 +444,7 @@ footer{text-align:center;padding:30px 10px;color:#9ca3af;border-top:1px solid #f
 
     <p>Discover the best games and enjoy your adventure!</p>
 
-    <button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
+    <button onclick="document.getElementById('gamesTitle').scrollIntoView({behavior:'smooth'})">
         Explore Games
     </button>
 
@@ -451,13 +452,13 @@ footer{text-align:center;padding:30px 10px;color:#9ca3af;border-top:1px solid #f
 
 
     
-    <h2>Choose Your Game</h2>
+    <h2 id="gamesTitle">Choose Your Game</h2>
 
 
 <div class="games" id="games">
 
     <div class="game-card">
-        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=500">
+        <img src="data:,">
         <h3>Racing Game</h3>
         <p>Enjoy racing!</p>
         <button onclick="openRacing()">Play Now</button>
@@ -465,7 +466,7 @@ footer{text-align:center;padding:30px 10px;color:#9ca3af;border-top:1px solid #f
     </div>
 
     <div class="game-card">
-        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=500">
+        <img src="data:,">
         <h3>2048</h3>
         <p>Join the tiles and reach 2048!</p>
         <button onclick="openExternal('games/2048/index.html')">Play Now</button>
@@ -473,7 +474,7 @@ footer{text-align:center;padding:30px 10px;color:#9ca3af;border-top:1px solid #f
     </div>
 
     <div class="game-card">
-        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500">
+        <img src="data:,">
         <h3>Guess The Number</h3>
         <p>Find the secret number!</p>
         <button onclick="openGame()">Play Now</button>
@@ -482,7 +483,7 @@ footer{text-align:center;padding:30px 10px;color:#9ca3af;border-top:1px solid #f
 
 <div class="game-card">
 
-    <img src="https://images.unsplash.com/photo-1614294149010-950b698f72c0?w=500">
+    <img src="data:,">
 
     <h3>Snake Game</h3>
 
@@ -575,8 +576,8 @@ footer{text-align:center;padding:30px 10px;color:#9ca3af;border-top:1px solid #f
   <section class="race-panel" id="racePanel"></section>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="lib/three.min.js"></script>
+<script src="lib/GLTFLoader.js"></script>
 <script>
 
 let secretNumber = Math.floor(Math.random() * 10) + 1;
@@ -803,9 +804,9 @@ function drawSnake() {
         ctx.fillStyle = "#ffffff";
         ctx.textAlign = "center";
         ctx.font = "bold 42px Arial";
-        ctx.fillText("PAUSED", w / 2, h / 2);
+        ctx.fillText((window.tx?tx("PAUSED"):"PAUSED"), w / 2, h / 2);
         ctx.font = "18px Arial";
-        ctx.fillText("Press Resume to continue", w / 2, h / 2 + 36);
+        ctx.fillText((window.tx?tx("Press Resume to continue"):"Press Resume to continue"), w / 2, h / 2 + 36);
     }
 }
 
@@ -988,8 +989,8 @@ setInterval(()=>{
  if(!run||o.state!=="running")return;
  if(n.cash>o.cash){play("coin",.5);fx("+5","#ffd21f");}
  if(n.held&&!o.held){play("break");fx(raceIcons[n.held],"#fff");}
- if(n.boost>o.boost){play("jump");fx("BOOST!","#22d3ee");}
- if(n.hit>o.hit){play("impact",1);fx("CRASH!","#ff5050");}
+ if(n.boost>o.boost){play("jump");fx((window.tx?tx("BOOST!"):"BOOST!"),"#22d3ee");}
+ if(n.hit>o.hit){play("impact",1);fx((window.tx?tx("CRASH!"):"CRASH!"),"#ff5050");}
  if(n.jump>o.jump)play("jump");
  if(n.drift&&!o.drift)play("skid",.35);
 },50);
@@ -1084,13 +1085,13 @@ function drawRaceDash(){
  const bw=Math.min(300,rW*.6),bx=(rW-bw)/2,by=rH*.2;
  box(rctx,"#05080fcc",bx-14,by-20,bw+28,34,10);box(rctx,"#ffffff33",bx,by,bw,4,2);
  [...raceRivals,racePlayer].forEach(c=>{rctx.fillStyle=c.color;rctx.beginPath();rctx.arc(bx+bw*Math.min(1,c.progress/300),by+2,c===racePlayer?7:4.5,0,7);rctx.fill();});
- rctx.fillStyle="#fff";rctx.font="bold 11px Arial";rctx.fillText("LAP "+Math.min(3,raceLap)+" / 3",rW/2,by-7);
- box(rctx,"#05080fcc",x-R,y-R-24,R*2,14,7);box(rctx,raceNitro>=1?"#22d3ee":"#3b82f6",x-R+3,y-R-21,Math.max(1,(R*2-6)*raceNitro),8,4);rctx.fillStyle="#fff";rctx.font="bold 11px Arial";rctx.fillText(raceNitro>=1?"NITRO READY — ↑":"NITRO",x,y-R-30);
+ rctx.fillStyle="#fff";rctx.font="bold 11px Arial";rctx.fillText((window.tx?tx("LAP"):"LAP")+" "+Math.min(3,raceLap)+" / 3",rW/2,by-7);
+ box(rctx,"#05080fcc",x-R,y-R-24,R*2,14,7);box(rctx,raceNitro>=1?"#22d3ee":"#3b82f6",x-R+3,y-R-21,Math.max(1,(R*2-6)*raceNitro),8,4);rctx.fillStyle="#fff";rctx.font="bold 11px Arial";rctx.fillText((t=>window.tx?tx(t):t)(raceNitro>=1?"NITRO READY — ↑":"NITRO"),x,y-R-30);
  rctx.font="bold 17px Arial";rctx.fillText(raceHeld?raceIcons[raceHeld]+" — Space":"",rW/2,by+38);if(raceHit>0&&raceMsg)rctx.fillText(raceMsg,rW/2,by+62);
  rctx.font="bold 64px Arial";
  if(raceCount>0)rctx.fillText(Math.ceil(raceCount),rW/2,rH*.38);
- else if(raceCount>-.8&&raceState==="running")rctx.fillText("GO!",rW/2,rH*.38);
- if(raceState==="paused"){rctx.fillStyle="#020617aa";rctx.fillRect(0,0,rW,rH);rctx.fillStyle="#fff";rctx.fillText("PAUSED",rW/2,rH/2);}
+ else if(raceCount>-.8&&raceState==="running")rctx.fillText((window.tx?tx("GO!"):"GO!"),rW/2,rH*.38);
+ if(raceState==="paused"){rctx.fillStyle="#020617aa";rctx.fillRect(0,0,rW,rH);rctx.fillStyle="#fff";rctx.fillText((window.tx?tx("PAUSED"):"PAUSED"),rW/2,rH/2);}
 }
 function raceLoop(now){
  if(raceState!=="running")return;
@@ -1204,7 +1205,7 @@ ready.then(()=>{if(racePanelMode==="garage"&&raceState==="menu"&&document.getEle
 <section class="info" id="credits"><h2>Credits</h2><p>
 <a href="https://github.com/gabrielecirulli/2048">2048</a> by Gabriele Cirulli (<a href="games/2048/LICENSE.txt">MIT License</a>)<br>
 3D cars and sounds by <a href="https://kenney.nl">Kenney</a> (<a href="LICENSES.txt">licenses</a>)<br>
-<a href="https://threejs.org">Three.js</a> (MIT License)<br>Card photos from <a href="https://unsplash.com">Unsplash</a></p></section>
+<a href="https://threejs.org">Three.js</a> (MIT License)</p></section>
 <footer>© 2026 Gaming World • <a href="#credits">Credits</a></footer>
 <script>
 function openGame(){document.querySelector(".games").style.display="none";document.getElementById("numberGame").style.display="block";}
