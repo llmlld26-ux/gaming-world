@@ -417,6 +417,7 @@ html{scroll-behavior:smooth}.navbar{z-index:50}
 .info{max-width:700px;margin:0 auto;padding:90px 20px 20px;text-align:center;line-height:1.7}.info a,footer a{color:#c084fc}
 footer{text-align:center;padding:30px 10px;color:#9ca3af;border-top:1px solid #ffffff20;margin-top:40px}
 #extBox{scroll-margin-top:110px;display:none;text-align:center;padding:20px}#extBox iframe{display:block;width:min(560px,100%);height:760px;border:0;margin:12px auto;background:#faf8ef}
+.games{flex-wrap:wrap;justify-content:center}
 </style>
 </head>
 
@@ -491,6 +492,24 @@ footer{text-align:center;padding:30px 10px;color:#9ca3af;border-top:1px solid #f
 </div>
 
 
+<div class="game-card">
+<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 150'%3E%3Crect width='230' height='150' fill='%234c1d95'/%3E%3Ctext x='115' y='100' font-size='70' text-anchor='middle' fill='white'%3E❌⭕%3C/text%3E%3C/svg%3E">
+<h3>XO</h3>
+<p>Beat the computer or a friend!</p>
+<button onclick="openExternal('games/xo/index.html')">Play Now</button>
+</div>
+<div class="game-card">
+<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 150'%3E%3Crect width='230' height='150' fill='%230e7490'/%3E%3Ctext x='115' y='100' font-size='70' text-anchor='middle' fill='white'%3E🧠%3C/text%3E%3C/svg%3E">
+<h3>Memory</h3>
+<p>Find all the pairs!</p>
+<button onclick="openExternal('games/memory/index.html')">Play Now</button>
+</div>
+<div class="game-card">
+<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 150'%3E%3Crect width='230' height='150' fill='%239f1239'/%3E%3Ctext x='115' y='100' font-size='70' text-anchor='middle' fill='white'%3E🧱%3C/text%3E%3C/svg%3E">
+<h3>Breakout</h3>
+<p>Break all the bricks!</p>
+<button onclick="openExternal('games/breakout/index.html')">Play Now</button>
+</div>
 </div>
 
 <div id="extBox">
@@ -1179,7 +1198,7 @@ function carImage(color){const kind=raceCars.find(a=>a.color===color).kind;if(!M
 ready.then(()=>{if(racePanelMode==="garage"&&raceState==="menu"&&document.getElementById("racingGame").style.display!=="none")showRacePanel("garage");});
 </script>
 
-<section class="info" id="about"><h2>About</h2><p>Gaming World is a small browser games website: 3D beach racing, Snake, 2048 and Guess The Number.</p></section>
+<section class="info" id="about"><h2>About</h2><p>Gaming World is a small browser games website: 3D beach racing, Snake, 2048, XO, Memory, Breakout and Guess The Number.</p></section>
 <section class="info" id="contact"><h2>Contact</h2><p>Email: <a href="mailto:zirooziro8@gmail.com">zirooziro8@gmail.com</a></p></section>
 <section class="info" id="credits"><h2>Credits</h2><p>
 <a href="https://github.com/gabrielecirulli/2048">2048</a> by Gabriele Cirulli (<a href="games/2048/LICENSE.txt">MIT License</a>)<br>

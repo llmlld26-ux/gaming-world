@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Memory</title><style>body{margin:0;background:#141420;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:14px}button{background:#7c2fd6;color:#fff;border:0;border-radius:9px;padding:10px 16px;margin:4px;cursor:pointer}.b{display:grid;gap:8px;justify-content:center;margin:14px auto}.c{width:100%;aspect-ratio:1;margin:0;padding:0;font-size:38px;background:#262638}canvas{width:100%;max-width:520px;background:#0b0b14;border-radius:12px;touch-action:none}</style><h2>Memory</h2>
+<p id="m"></p><div class="b" id="g" style="grid-template-columns:repeat(4,minmax(0,90px))"></div><button onclick="reset()">New game</button>
+<script>
+let open,done,moves,round=0;
+function reset(){round++;const e=["🍎","🚗","⚽","🎸","🐱","🚀","🌙","🎲"],d=e.concat(e);for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]];}
+ open=[];done=0;moves=0;m.textContent="Moves: 0";g.innerHTML="";
+ d.forEach(v=>{const c=document.createElement("button");c.className="c";c.textContent="?";c.onclick=()=>flip(c,v);g.append(c);});}
+function flip(c,v){if(open.length===2||c.textContent!=="?")return;c.textContent=v;open.push(c);if(open.length<2)return;
+ m.textContent="Moves: "+(++moves);const r=round;
+ if(open[0].textContent===v){open=[];if(++done===8)m.textContent="You won in "+moves+" moves!";}
+ else setTimeout(()=>{if(r!==round)return;open.forEach(x=>x.textContent="?");open=[];},700);}
+reset();
+</script>

@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XO</title><style>body{margin:0;background:#141420;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:14px}button{background:#7c2fd6;color:#fff;border:0;border-radius:9px;padding:10px 16px;margin:4px;cursor:pointer}.b{display:grid;gap:8px;justify-content:center;margin:14px auto}.c{width:100%;aspect-ratio:1;margin:0;padding:0;font-size:38px;background:#262638}canvas{width:100%;max-width:520px;background:#0b0b14;border-radius:12px;touch-action:none}</style><h2>XO</h2>
+<button onclick="reset(true)">Vs computer</button><button onclick="reset(false)">2 players</button><p id="m"></p>
+<div class="b" id="g" style="grid-template-columns:repeat(3,90px)"></div><button onclick="reset(ai)">New game</button>
+<script>
+let B,turn,ai=true,over;const W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const win=()=>{for(const[a,b,c]of W)if(B[a]&&B[a]===B[b]&&B[a]===B[c])return B[a];return B.every(x=>x)?"draw":""};
+function reset(v){ai=v;B=Array(9).fill("");turn="X";over=false;draw();}
+function draw(){g.innerHTML="";B.forEach((v,i)=>{const e=document.createElement("button");e.className="c";e.textContent=v;e.onclick=()=>{if(!(ai&&turn==="O"))move(i)};g.append(e)});
+ const w=win();over=!!w;m.textContent=w==="draw"?"Draw!":w?w+" wins!":"Turn: "+turn;}
+function move(i){if(over||B[i])return;B[i]=turn;turn=turn==="X"?"O":"X";draw();if(ai&&turn==="O"&&!over){const now=B;setTimeout(()=>{if(B===now&&ai)move(pick())},300);}}
+function find(p){return B.findIndex((v,i)=>{if(v)return false;B[i]=p;const r=win()===p;B[i]="";return r;});}
+function pick(){let i=find("O");if(i<0)i=find("X");if(i<0&&!B[4])i=4;if(i<0){const f=B.map((v,k)=>v?-1:k).filter(k=>k>=0);i=f[Math.floor(Math.random()*f.length)];}return i;}
+reset(true);
+</script>

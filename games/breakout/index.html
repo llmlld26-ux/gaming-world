@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Breakout</title><style>body{margin:0;background:#141420;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:14px}button{background:#7c2fd6;color:#fff;border:0;border-radius:9px;padding:10px 16px;margin:4px;cursor:pointer}.b{display:grid;gap:8px;justify-content:center;margin:14px auto}.c{width:100%;aspect-ratio:1;margin:0;padding:0;font-size:38px;background:#262638}canvas{width:100%;max-width:520px;background:#0b0b14;border-radius:12px;touch-action:none}</style><h2>Breakout</h2>
+<p id="m"></p><canvas id="cv" width="520" height="600"></canvas><br><button onclick="reset();run=true">Start</button>
+<script>
+const x=cv.getContext("2d");let p,b,br,score,lives,level,run=false,keys={};
+function bricks(){br=[];for(let r=0;r<5;r++)for(let c=0;c<8;c++)br.push({x:12+c*62,y:50+r*26,c:["#f43f5e","#f59e0b","#22c55e","#38bdf8","#a855f7"][r]});}
+function ball(){const s=4.5+level*.6;b={x:260,y:500,dx:s*(Math.random()<.5?-.6:.6),dy:-s*.8};}
+function reset(){p=210;score=0;lives=3;level=1;bricks();ball();}
+function step(){
+ if(keys.ArrowLeft)p-=8;if(keys.ArrowRight)p+=8;p=Math.max(0,Math.min(420,p));
+ if(!run)return;
+ b.x+=b.dx;b.y+=b.dy;
+ if(b.x<8){b.x=8;b.dx=Math.abs(b.dx);}if(b.x>512){b.x=512;b.dx=-Math.abs(b.dx);}if(b.y<8){b.y=8;b.dy=Math.abs(b.dy);}
+ if(b.dy>0&&b.y>552&&b.y<568&&b.x>p-8&&b.x<p+108){const s=Math.hypot(b.dx,b.dy),a=(b.x-p-50)/58;b.dx=s*Math.sin(a);b.dy=-s*Math.cos(a);}
+ const i=br.findIndex(k=>b.x>k.x-8&&b.x<k.x+64&&b.y>k.y-8&&b.y<k.y+28);
+ if(i>=0){br.splice(i,1);b.dy=-b.dy;score+=10;if(!br.length){level++;bricks();ball();}}
+ if(b.y>610){if(--lives<=0)run=false;else ball();}
+}
+function draw(){x.clearRect(0,0,520,600);br.forEach(k=>{x.fillStyle=k.c;x.fillRect(k.x,k.y,56,20);});x.fillStyle="#fff";x.fillRect(p,560,100,12);x.beginPath();x.arc(b.x,b.y,8,0,7);x.fill();
+ m.textContent="Score: "+score+"   Lives: "+lives+"   Level: "+level+(lives<=0?"   Game over":"");}
+let last=0,acc=0;
+function loop(t){acc+=Math.min(100,t-last);last=t;while(acc>16.6){step();acc-=16.6;}draw();requestAnimationFrame(loop);}
+cv.onpointermove=cv.onpointerdown=e=>{const r=cv.getBoundingClientRect();p=Math.max(0,Math.min(420,(e.clientX-r.left)*520/r.width-50));};
+onkeydown=e=>{keys[e.key]=true;if(e.key.startsWith("Arrow"))e.preventDefault();};onkeyup=e=>keys[e.key]=false;
+reset();requestAnimationFrame(loop);
+</script>
