@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://llmlld26-ux.github.io/gaming-world/sitemap.xml
