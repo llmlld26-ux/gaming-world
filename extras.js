@@ -1,5 +1,5 @@
 (function(){
-const list=[["openRacing","racing","🏎️","c2410c"],["2048","brain","🔢","b45309"],["openGame","brain","❓","4d7c0f"],["openSnake","arcade","🐍","15803d"],["xo","brain","❌⭕","6d28d9"],["memory","brain","🧠","0e7490"],["breakout","arcade","🧱","be123c"]];
+const list=[["openRacing","racing","🏎️","c2410c"],["2048","brain","🔢","b45309"],["openGame","brain","❓","4d7c0f"],["openSnake","arcade","🐍","15803d"],["xo","brain","❌⭕","6d28d9"],["memory","brain","🧠","0e7490"],["breakout","arcade","🧱","be123c"],["tetris","arcade","🟦","1d4ed8"]];
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const cards=[...document.querySelectorAll(".game-card")];
 cards.forEach(c=>{const code=c.querySelector("button").getAttribute("onclick");
