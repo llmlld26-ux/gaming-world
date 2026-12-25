@@ -418,6 +418,7 @@ html{scroll-behavior:smooth}.navbar{z-index:50}
 footer{text-align:center;padding:30px 10px;color:#9ca3af;border-top:1px solid #ffffff20;margin-top:40px}
 #extBox{scroll-margin-top:110px;display:none;text-align:center;padding:20px}#extBox iframe{display:block;width:min(560px,100%);height:760px;border:0;margin:12px auto;background:#faf8ef}
 .games{flex-wrap:wrap;justify-content:center}
+.filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px}.filters input{padding:10px 14px;border-radius:10px;border:1px solid #ffffff30;background:#1a1a26;color:#fff}.filters button.on{outline:3px solid #fff}.best{display:block;margin-top:10px;color:#facc15;min-height:16px}@media(max-width:600px){.navbar{flex-wrap:wrap;gap:8px}}
 </style>
 </head>
 
@@ -1210,5 +1211,7 @@ function openGame(){document.querySelector(".games").style.display="none";docume
 function openExternal(url){document.querySelector(".games").style.display="none";const b=document.getElementById("extBox");document.getElementById("extGame").src=url;b.style.display="block";b.scrollIntoView();}
 function closeExternal(){document.getElementById("extBox").style.display="none";document.getElementById("extGame").src="about:blank";document.querySelector(".games").style.display="flex";}
 </script>
+<script src="extras.js"></script>
+<script src="i18n.js"></script>
 </body>
 </html>

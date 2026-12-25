@@ -7,7 +7,8 @@ function reset(){round++;const e=["🍎","🚗","⚽","🎸","🐱","🚀","🌙
  d.forEach(v=>{const c=document.createElement("button");c.className="c";c.textContent="?";c.onclick=()=>flip(c,v);g.append(c);});}
 function flip(c,v){if(open.length===2||c.textContent!=="?")return;c.textContent=v;open.push(c);if(open.length<2)return;
  m.textContent="Moves: "+(++moves);const r=round;
- if(open[0].textContent===v){open=[];if(++done===8)m.textContent="You won in "+moves+" moves!";}
+ if(open[0].textContent===v){open=[];if(++done===8){m.textContent="You won in "+moves+" moves!";if(!(+localStorage.best_memory<=moves))localStorage.best_memory=moves;}}
  else setTimeout(()=>{if(r!==round)return;open.forEach(x=>x.textContent="?");open=[];},700);}
 reset();
 </script>
+<script src="../../i18n.js"></script>

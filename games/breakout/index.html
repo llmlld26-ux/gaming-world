@@ -12,7 +12,7 @@ function step(){
  if(b.x<8){b.x=8;b.dx=Math.abs(b.dx);}if(b.x>512){b.x=512;b.dx=-Math.abs(b.dx);}if(b.y<8){b.y=8;b.dy=Math.abs(b.dy);}
  if(b.dy>0&&b.y>552&&b.y<568&&b.x>p-8&&b.x<p+108){const s=Math.hypot(b.dx,b.dy),a=(b.x-p-50)/58;b.dx=s*Math.sin(a);b.dy=-s*Math.cos(a);}
  const i=br.findIndex(k=>b.x>k.x-8&&b.x<k.x+64&&b.y>k.y-8&&b.y<k.y+28);
- if(i>=0){br.splice(i,1);b.dy=-b.dy;score+=10;if(!br.length){level++;bricks();ball();}}
+ if(i>=0){br.splice(i,1);b.dy=-b.dy;score+=10;if(score>(+localStorage.best_breakout||0))localStorage.best_breakout=score;if(!br.length){level++;bricks();ball();}}
  if(b.y>610){if(--lives<=0)run=false;else ball();}
 }
 function draw(){x.clearRect(0,0,520,600);br.forEach(k=>{x.fillStyle=k.c;x.fillRect(k.x,k.y,56,20);});x.fillStyle="#fff";x.fillRect(p,560,100,12);x.beginPath();x.arc(b.x,b.y,8,0,7);x.fill();
@@ -23,3 +23,4 @@ cv.onpointermove=cv.onpointerdown=e=>{const r=cv.getBoundingClientRect();p=Math.
 onkeydown=e=>{keys[e.key]=true;if(e.key.startsWith("Arrow"))e.preventDefault();};onkeyup=e=>keys[e.key]=false;
 reset();requestAnimationFrame(loop);
 </script>
+<script src="../../i18n.js"></script>
