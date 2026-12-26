@@ -22,7 +22,7 @@ function refresh(){
  let wins=0;try{wins=JSON.parse(get("gw_racing_save")||"{}").wins||0}catch(e){}
  const val={openRacing:wins,"2048":get("bestScore"),openGame:get("best_guess"),openSnake:get("best_snake"),xo:get("best_xo"),memory:get("best_memory"),breakout:get("best_breakout")};
  const label={openRacing:"Level won",openGame:"Fewest tries",memory:"Fewest moves",xo:"Wins"};
- cards.forEach(c=>{const v=val[c.dataset.id],el=c.querySelector(".best"),txt=+v?"🏆 "+(label[c.dataset.id]||"Best score")+": "+v:"";if(el.dataset.v!==txt){el.dataset.v=txt;el.textContent=txt;}});
+ cards.forEach(c=>{if(!c.dataset.id)return;const v=val[c.dataset.id],el=c.querySelector(".best"),txt=+v?"🏆 "+(label[c.dataset.id]||"Best score")+": "+v:"";if(el.dataset.v!==txt){el.dataset.v=txt;el.textContent=txt;}});
  bar.style.display=document.querySelector(".games").style.display==="none"?"none":"";
 }
 setInterval(refresh,500);refresh();
